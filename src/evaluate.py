@@ -1,6 +1,6 @@
 """So sánh câu hỏi có dấu với không dấu từ các dự đoán src.main đã lưu.
 
-Chấm EM, EM-NV, component matching; in bảng, lưu summary.json và vẽ biểu đồ ra thư mục gốc.
+Chấm EM, EM-NV, component matching; in bảng, lưu summary.json và vẽ biểu đồ vào thư mục image/.
 Không gọi API. Chạy riêng: python -m src.evaluate
 """
 import json
@@ -26,7 +26,7 @@ from src.extract.extract_schemas import OUTPUT_PATH as SCHEMA_PATH, OutputSchema
 from src.main import ACCENTS, CONDITIONS, MODES, OUTPUT_DIR, Prediction, condition_name
 
 ROOT = Path(__file__).resolve().parents[1]
-CHART_DIR = ROOT
+CHART_DIR = ROOT / "image"
 
 METRICS = {"em": "EM", "em_nv": "EM-NV", "component": "Component"}
 CLAUSE_ORDER = ["select", "from", "joins", "where", "group", "having", "order", "limit", "distinct",

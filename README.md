@@ -40,10 +40,10 @@ Mô hình: `meta/muse-ember-1.1:free`, nhiệt độ sinh 0, 316 câu hỏi mỗ
 
 | Biểu đồ | Nội dung |
 |---|---|
-| ![Độ chính xác theo dạng câu hỏi](accent_overall.png) | EM, EM-NV và Component theo dạng câu hỏi, kèm khoảng tin cậy 95% |
-| ![EM-NV theo CSDL](accent_by_db.png) | EM-NV của từng CSDL, có dấu so với không dấu |
-| ![Kết quả ghép cặp](accent_paired.png) | Tỷ lệ câu cả hai đúng, chỉ có dấu đúng, chỉ không dấu đúng, cả hai sai |
-| ![Tỷ lệ đúng theo mệnh đề](accent_clauses.png) | Tỷ lệ đúng từng mệnh đề SQL |
+| ![Độ chính xác theo dạng câu hỏi](image/accent_overall.png) | EM, EM-NV và Component theo dạng câu hỏi, kèm khoảng tin cậy 95% |
+| ![EM-NV theo CSDL](image/accent_by_db.png) | EM-NV của từng CSDL, có dấu so với không dấu |
+| ![Kết quả ghép cặp](image/accent_paired.png) | Tỷ lệ câu cả hai đúng, chỉ có dấu đúng, chỉ không dấu đúng, cả hai sai |
+| ![Tỷ lệ đúng theo mệnh đề](image/accent_clauses.png) | Tỷ lệ đúng từng mệnh đề SQL |
 
 ## Cách cài đặt
 
@@ -95,4 +95,4 @@ Chỉ chấm lại và vẽ lại biểu đồ từ dự đoán đã lưu, khôn
 poetry run python -m src.evaluate
 ```
 
-Kết quả gồm bảng in ra màn hình, file `data/output/<model>/summary.json` và 4 biểu đồ PNG ở thư mục gốc.
+Kết quả gồm bảng in ra màn hình, file `data/output/<model>/summary.json` và 4 biểu đồ PNG trong thư mục `image/`.
