@@ -1,16 +1,13 @@
 import json
+from pathlib import Path
 
 from pydantic import BaseModel, TypeAdapter
 
-if __package__:
-    from .db_id import DB_IDS
-    from .paths import DATA_DIR, ROOT
-else:
-    from db_id import DB_IDS
-    from paths import DATA_DIR, ROOT
+from src.config import Config
 
-TABLES_PATH = DATA_DIR / "tables.json"
-OUTPUT_PATH = ROOT / "sample/schema.json"
+ROOT = Path(__file__).resolve().parents[2]
+TABLES_PATH = ROOT / "ViText2SQL/data/syllable-level/tables.json"
+OUTPUT_PATH = ROOT / "data/schemas.json"
 SQL_TYPES = {"number": "NUMERIC", "text": "TEXT", "time": "DATETIME", "boolean": "BOOLEAN", "others": "BLOB"}
 
 
@@ -47,21 +44,22 @@ def format_schema(db: dict) -> str:
     return f"-- db_id: {db['db_id']}\n" + "\n\n".join(statements)
 
 
-def extract_schemas() -> list[OutputSchema]:
-    """Validate one SQL string per database in the configured order."""
+def extract_schemas(db_ids: list[str] = Config.DB_IDS) -> list[OutputSchema]:
+    """Build one CREATE TABLE script per database, in the order of db_ids."""
     databases = json.loads(TABLES_PATH.read_text(encoding="utf-8"))
     by_id = {db["db_id"]: db for db in databases}
-    missing = [key for key in DB_IDS if key not in by_id]
+    missing = [key for key in db_ids if key not in by_id]
     if missing:
         raise ValueError(f"Unknown db_id: {', '.join(missing)}")
-    return [
-        OutputSchema(db_id=key, sql=format_schema(by_id[key]))
-        for key in DB_IDS
-    ]
+    return [OutputSchema(db_id=key, sql=format_schema(by_id[key])) for key in db_ids]
+
+
+def main() -> None:
+    data = TypeAdapter(list[OutputSchema]).dump_json(extract_schemas(), indent=2)
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_PATH.write_bytes(data + b"\n")
+    print(f"Wrote {len(Config.DB_IDS)} schemas to {OUTPUT_PATH}")
 
 
 if __name__ == "__main__":
-    schemas = extract_schemas()
-    data = TypeAdapter(list[OutputSchema]).dump_json(schemas, indent=2)
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_PATH.write_bytes(data + b"\n")
+    main()

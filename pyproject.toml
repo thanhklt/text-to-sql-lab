@@ -11,7 +11,9 @@ dependencies = [
     "scikit-learn (<1.10.0)",
     "pydantic-settings (>=2.16.4,<3.0.0)",
     "pydantic (>=2.14.4,<3.0.0)",
-    "sqlglot (>=30.40.0,<31.0.0)"
+    "sqlglot (>=30.40.0,<31.0.0)",
+    "jupyter (>=1.1.1,<2.0.0)",
+    "matplotlib (>=3.9)"
 ]
 
 
