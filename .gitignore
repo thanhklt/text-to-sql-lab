@@ -1,0 +1,17 @@
+# Environment
+.env
+.venv/
+.ipynb_checkpoints/
+
+# Local dataset, extracted examples and predictions
+/ViText2SQL/
+/sample/
+/output/
+
+# Virtual env
+venv/
+poetry.lock
+
+# Cache
+__pycache__
+*/__pycache__
